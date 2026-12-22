@@ -4,7 +4,7 @@ My custom skills for coding agents. They work in Claude Code and Codex.
 
 | Skill | Say | What it does |
 |---|---|---|
-| [`graduate`](skills/graduate/SKILL.md) | "graduate" | Moves what a long research or implementation session learned into the repo, splits the remaining work into tasks that can run in parallel, and tests the result on a fresh agent that has only the repo. |
+| [`graduate`](skills/graduate/SKILL.md) | "graduate" | Moves what a long research or implementation session learned into the repo, tests the result on a fresh agent that has only the repo, and opens a GitHub issue for each remaining task so agents can work in parallel. |
 
 ## Install
 
@@ -21,7 +21,8 @@ cp -R skills/skills/* ~/.claude/skills/   # Claude Code
 cp -R skills/skills/* ~/.codex/skills/    # Codex
 ```
 
-`graduate` uses `git`, and `python3` to recover the transcript of a compacted
+`graduate` uses `git`, an authenticated [GitHub CLI](https://cli.github.com)
+to open issues (without one it writes task files), and `python3` to recover the transcript of a compacted
 session. Its cold test needs an agent that can start subagents.
 
 ## Add a skill

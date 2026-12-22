@@ -10,14 +10,14 @@ Turn one agent's session into a project any agent can continue. Finished means
 the **cold test** passes: a fresh agent, given only the repo, answers correctly
 and can start the next task.
 
-This writes docs, task files and explanatory code comments, and commits them
-locally. Behaviour changes become tasks. Pushing, publishing issues and
-launching the implementing agents wait for the user to ask.
+This writes docs and explanatory code comments, commits them locally, and opens
+one issue per remaining task in the repo's own tracker. Behaviour changes become
+tasks. Pushing and launching the implementing agents wait for the user to ask.
 
 ## 1. Inventory the session
 
-Read the repo's existing docs, instruction files, task tracker and git state
-first. Then sweep the whole session, including subagent reports, for:
+Read the repo's existing docs, instruction files, open issues, TODO files and git
+state first. Then sweep the whole session, including subagent reports, for:
 
 - **Decisions**: what was chosen, what was rejected, why, and what would reopen it
 - **Constraints**: what the user asked for, corrected or ruled out
@@ -69,10 +69,10 @@ no convention, use this one, creating only files that have content:
 | Choice with real alternatives | `docs/decisions/YYYY-MM-DD-<slug>.md` |
 | How a subsystem behaves and why, traps, dead ends | `docs/<topic>.md` |
 | External research | `docs/research/<topic>.md`, with source links and date checked |
-| Remaining work | Existing tracker's format, else `docs/tasks/<slug>.md` |
+| Remaining work | One issue per task (steps 4 and 6), never a list in a doc |
 
 Read [references/templates.md](references/templates.md) before writing a
-decision, a task, or a new `AGENTS.md`.
+decision, an issue, or a new `AGENTS.md`.
 
 `AGENTS.md` loads into every session, so each line must earn that. Give it the
 rules, the commands, and one pointer per doc that says **when** to read it:
@@ -91,7 +91,12 @@ reachable from `AGENTS.md`.
 
 Cut open work into tasks that one agent can finish and verify in one session.
 Each delivers something that works end to end. Record what blocks it, and which
-areas it will change.
+areas it will change. Include what sits in existing TODO files and task lists.
+
+Draft each task as its own file in a folder outside the repo, named `<slug>.md`.
+An `index.md` beside them lists each task's title, blockers, and whether it needs
+a decision. They become issues in step 6, once the cold test has corrected them. If an open
+issue already covers a task, draft the update to it, not a second one.
 
 - **Shared ground first.** When several tasks need the same schema, interface
   or refactor, make that its own task and block the others on it.
@@ -100,8 +105,8 @@ areas it will change.
   await a decision: they can become ready at any time.
 - **Undecided is not ready.** Mark a task that needs a user decision
   `needs-decision`, and state the question with your recommendation.
-- **The launcher assigns.** Agents in separate worktrees cannot see each
-  other's edits to a task file, so a claim written there protects nothing.
+- **The launcher assigns.** Agents sharing one GitHub account cannot tell whose
+  claim is whose, so each agent is given its issue number.
 
 Then prove a second checkout works. Create a temporary worktree at the current
 commit, follow the documented setup, and run the check command. Look for what
@@ -119,10 +124,11 @@ the default branch, follow the repo's rules, or create a `graduate/<slug>`
 branch if it has none.
 
 Start a fresh subagent with no session history: never a fork. Give it the repo
-path and this, with your questions but not the answers:
+path, the drafts folder and this, with your questions but not the answers:
 
-> Work only from this repository and its git history. Do not read agent
-> transcripts, memories or anything else outside it. Change nothing.
+> Work only from this repository, its git history, its issues, and the task
+> drafts in <folder>, which will become issues. Do not read agent transcripts,
+> memories or anything else. Change nothing.
 > 1. Answer each question, citing the file that told you. Say "not documented"
 >    rather than guess.
 > 2. Pick an unblocked task. Give your plan, and everything you would have to
@@ -138,13 +144,26 @@ then report what still fails.
 If you cannot start a subagent, say the cold test was not run and give the user
 the prompt to paste into a new session.
 
-## 6. Report
+## 6. Open the issues
 
-Commit the fixes. Then tell the user, briefly:
+Commit the fixes. Then publish every draft as its own issue, following
+[references/issues.md](references/issues.md). It covers choosing the right repo,
+what must stay out of a public tracker, blocking links, and what to do when the
+repo has no tracker.
+
+Once a TODO file's items are all issues, remove them from the file, and commit.
+
+Done when every draft is one issue with its blocking links, checked by reading
+the issues back, or is listed in the report with the reason it is not.
+
+## 7. Report
+
+Tell the user, briefly:
 
 - Cold test score, first round and last, and anything still failing
 - The branch new worktrees must start from, or what to merge first
-- Tasks that can start now, in parallel, and what each later one waits for
+- Issues that can start now, in parallel, with links, and what each later one waits for
 - Decisions they need to make, with your recommendation
-- What is unverified, withheld or left uncommitted
-- A prompt to start any one task: `Read AGENTS.md, then do docs/tasks/<slug>.md.`
+- What is unverified, withheld, unpublished or left uncommitted
+- That the issues point to docs on a local branch, until it is pushed and merged
+- A prompt to start any one task: `Read AGENTS.md, then do issue #<number>.`

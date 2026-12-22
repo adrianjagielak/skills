@@ -20,18 +20,19 @@ Date: YYYY-MM-DD · Status: accepted | superseded by <link>
 Date it when the choice was made, not when you wrote it down. Say so when the
 user made the choice: agents should not overturn it alone.
 
-## Task
+## Issue
+
+The title is the outcome: "Events can be filtered by status". Blocking and
+`needs-decision` are set on the issue itself, not in the text.
 
 ```markdown
-# <Outcome>
-
-Status: ready | blocked | needs-decision
-Blocked by: <task files, or none>
-Changes: <areas or modules this will edit>
-
 <What should be true afterwards, and why it matters.>
 
-**Read first:** <only the docs this task needs>
+**Question for the user:** <only when needs-decision, with your recommendation>
+
+**Read first:** <repo paths of only the docs this task needs>
+
+**Changes:** <areas or modules this will edit>
 
 **Done when**
 - [ ] <Observable behaviour, and the command that proves it>
@@ -39,8 +40,8 @@ Changes: <areas or modules this will edit>
 **Out of scope:** <the neighbouring work an agent would be tempted to do>
 ```
 
-Delete the task file in the change that completes it; git keeps the history.
-That change also updates any doc it made untrue.
+The pull request that completes it says `Closes #<number>`, and updates any doc
+it made untrue.
 
 ## AGENTS.md
 
@@ -60,7 +61,10 @@ That change also updates any doc it made untrue.
 
 ## Working in parallel
 - One task per agent, each in its own worktree. Setup: <commands>.
-- Take the task you were assigned. Tasks are in `docs/tasks/`.
+- Work is tracked in GitHub issues. Do the one you were assigned, and put
+  `Closes #<number>` in the pull request.
+- Leave issues that are blocked or labelled `needs-decision` until that clears.
+- New work you find, but were not asked to do, becomes a new issue.
 - When you learn something that would have saved you real time and the code does
   not show it, put it in the doc for that area, in the same change.
 ```
