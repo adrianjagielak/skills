@@ -15,7 +15,8 @@ task in the repo's own tracker, then pushes and merges the session's work and
 the docs into the default branch. Running it is the user's go-ahead for all of
 that, so carry it through without asking. It does not change what the code does:
 bugs and missing features you find become tasks, however small the fix.
-Launching the implementing agents waits for the user to ask.
+Launching the implementing agents waits for the user to ask, for example with the
+`liftoff` skill.
 
 ## 1. Inventory the session
 
