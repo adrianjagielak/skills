@@ -27,6 +27,11 @@ its docs are on the default branch and the checks pass there. Otherwise stop her
 and report what is in the way: every thread would start without the docs, or from
 wrong ones.
 
+Then picture all the agents starting at once on this machine, with the user's one
+set of accounts. If `AGENTS.md` does not say how they take turns on what they
+share, such as a device, a rate-limited account or a very heavy test suite, add
+that first, as `graduate` step 4 describes, and land it before launching.
+
 ## 2. Sort the issues
 
 Read the open issues with their labels, blockers, authors and pull requests:

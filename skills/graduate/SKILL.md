@@ -128,8 +128,9 @@ Then prove a second checkout works. Create a temporary worktree at the current
 commit, follow the documented setup, and run the check command. Look for what
 two agents would fight over: ports, databases, caches, untracked `.env` files.
 Document the fix, or make it the first task. For something there is only one of,
-such as a device or test rig, document how an agent can tell it is free and claim
-it by itself, for example with a lock file. Remove the worktree afterwards.
+such as a device, a test rig or a rate-limited account, document how an agent can
+tell it is free and claim it by itself, for example with a lock file. A limit that
+the code keeps per process does not hold once ten agents run it. Remove the worktree afterwards.
 
 Done when the unblocked tasks can all run at once without rewriting the same
 logic, and the second checkout has run its checks or its failure is a task.
