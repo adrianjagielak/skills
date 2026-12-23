@@ -30,8 +30,6 @@ labels are set on the issue itself, not in the text.
 
 **Question for the user:** <only when needs-decision, with your recommendation>
 
-**Needs from the user:** <only when needs-user: the exact steps>
-
 **Read first:** <repo paths of only the docs this task needs>
 
 **Changes:** <areas or modules this will edit>
@@ -42,8 +40,12 @@ labels are set on the issue itself, not in the text.
 **Out of scope:** <the neighbouring work an agent would be tempted to do>
 ```
 
-The pull request that completes it says `Closes #<number>`, and updates any doc
-it made untrue.
+A `needs-user` issue is for the user, not an agent. Its body is why it matters in
+one sentence, then their numbered steps with links, then "Close this issue when
+done."
+
+The pull request that completes an agent's issue says `Closes #<number>`, and
+updates any doc it made untrue.
 
 ## AGENTS.md
 

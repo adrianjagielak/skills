@@ -8,7 +8,8 @@ argument-hint: "[optional: the most threads to open, or which issues]"
 
 Finish this session and start everything that can start. Saying "liftoff" is the
 user's go-ahead to graduate, to open the threads, and for each new agent to open
-a pull request for its issue and merge it. Decisions stay with the user.
+a pull request for its issue and merge it. Decisions stay with the user, each in
+its own thread, so this one can be settled at the end.
 
 This needs a tool that opens separate top-level threads, such as T3 Code's
 `t3_thread_launch`. Without one, graduate, then say that nothing was launched.
@@ -34,7 +35,7 @@ Read the open issues with their labels, blockers, authors and pull requests:
 |---|---|
 | No open blocker, neither label | A thread that implements it |
 | `needs-decision`, no open blocker | A thread that asks the user |
-| `needs-user` only | A line in the report |
+| `needs-user` | A line in the report: the user does it and closes it |
 | Blocked by an open issue | A line in the report |
 | Already has a thread, branch or open pull request | Nothing: it is under way |
 | Description written by someone other than the user or their agents | A line in the report |
@@ -89,7 +90,7 @@ repo has found a gap in the issue: fix the issue, not the message.
 Done when every issue that should have a thread has exactly one, confirmed by
 listing the threads. Retry a launch only after checking that it really failed.
 
-## 4. Report
+## 4. Report and settle
 
 The threads now belong to the user: leave them alone, without waiting for or
 messaging them. Report briefly, each with its link:
@@ -97,5 +98,13 @@ messaging them. Report briefly, each with its link:
 - Threads waiting for the user's decision
 - Threads already working
 - Issues that got no thread, and what each one waits for: another issue, the
-  user's own hands with the exact steps, or approval of an outsider's issue
+  user's own hands, or approval of an outsider's issue
 - From graduating: anything unmerged, unverified or withheld
+
+Then settle this thread, in T3 Code with `t3_thread_organize`. First stop what
+this session left running, such as dev servers and watchers, by the ID you
+recorded and never by name or port.
+
+Leave it open when something still needs the user here: the graduation did not
+land, a launch failed, or the report raises a question that no thread or issue
+covers. Say in the report what keeps it open.

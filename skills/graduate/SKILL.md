@@ -115,10 +115,12 @@ already covers a task, draft the update to it, not a second one.
   result, or when both would rewrite the same logic. Adding separate things to
   the same file is not a conflict: git merges that, or the second agent resolves
   it in a minute. Every needless edge costs the user parallel work.
-- **Waiting on the user is not ready.** Mark a task `needs-decision` when it
-  needs an answer, and state the question with your recommendation. Mark it
-  `needs-user` when it needs their hands, account or approval elsewhere, and
-  state exactly what to do.
+- **Undecided is not ready.** Mark a task `needs-decision` when it needs an
+  answer from the user, and state the question with your recommendation.
+- **The user's part is its own issue.** What needs their hands, account or
+  approval elsewhere becomes a separate issue labelled `needs-user`, holding only
+  their exact steps. Agent work that depends on it is another issue, blocked by
+  it, so closing theirs makes yours ready.
 - **The launcher assigns.** Agents sharing one GitHub account cannot tell whose
   claim is whose, so each agent is given its issue number.
 
