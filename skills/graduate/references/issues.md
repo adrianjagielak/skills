@@ -39,7 +39,8 @@ describes an unfixed security hole, and give it to the user in the report.
 
    Leave out `--blocked-by` when nothing blocks it. If this `gh` lacks the flag,
    write `Blocked by #12` as the first line of the body.
-3. Add `--label needs-decision` where it applies, creating the label if missing.
+3. Add `--label needs-decision` or `needs-user` where it applies, creating the
+   label if missing.
    Use other labels only if the repo already has them.
 4. Where a draft updates an existing issue, comment on it or edit your own text.
    Leave other people's descriptions as they wrote them.
@@ -53,4 +54,4 @@ gh issue list -R <repo> --state open --limit 500 --json number,title,labels,bloc
 ```
 
 Every draft appears once, and the blocking links match `index.md`. Issues with no
-open blocker and no `needs-decision` label are the ones that can start now.
+open blocker and neither of those labels are the ones that can start now.

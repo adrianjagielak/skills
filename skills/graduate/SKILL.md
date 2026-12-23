@@ -10,9 +10,12 @@ Turn one agent's session into a project any agent can continue. Finished means
 the **cold test** passes: a fresh agent, given only the repo, answers correctly
 and can start the next task.
 
-This writes docs and explanatory code comments, commits them locally, and opens
-one issue per remaining task in the repo's own tracker. Behaviour changes become
-tasks. Pushing and launching the implementing agents wait for the user to ask.
+This writes docs and explanatory code comments, opens one issue per remaining
+task in the repo's own tracker, then pushes and merges the session's work and
+the docs into the default branch. Running it is the user's go-ahead for all of
+that, so carry it through without asking. It does not change what the code does:
+bugs and missing features you find become tasks, however small the fix.
+Launching the implementing agents waits for the user to ask.
 
 ## 1. Inventory the session
 
@@ -50,6 +53,8 @@ Check each survivor against the current code, a command, or its source. Later
 statements beat earlier ones, and code beats memory of the code. For what you
 cannot check, write `Unverified:` and how to check it. When the code
 contradicts something the user decided, record both and raise it in the report.
+When a doc promises something the code does not do, correct the doc and make the
+feature a task.
 
 Leave out secrets and personal data. Name where a credential lives, never its
 value. If the repo is or may become public, leave private context out too, and
@@ -91,30 +96,36 @@ reachable from `AGENTS.md`.
 
 Cut open work into tasks that one agent can finish and verify in one session.
 Each delivers something that works end to end. Record what blocks it, and which
-areas it will change. Include what sits in existing TODO files and task lists.
+areas it will change. Include open work already written down anywhere in the
+repo: TODO files, backlogs, and "open" or "not done yet" notes inside other docs.
 
 Draft each task as its own file in a folder outside the repo, named `<slug>.md`.
-An `index.md` beside them lists each task's title, blockers, and whether it needs
-a decision. They become issues in step 6, once the cold test has corrected them. If an open
-issue already covers a task, draft the update to it, not a second one.
+An `index.md` beside them lists each task's title, blockers and labels. They
+become issues in step 6, once the cold test has corrected them. If an open issue
+already covers a task, draft the update to it, not a second one.
 
 - **Shared ground first.** When several tasks need the same schema, interface
   or refactor, make that its own task and block the others on it.
-- **Overlap means order.** Two tasks that would rewrite the same area get a
-  blocking edge, even when neither needs the other's result. Include tasks that
-  await a decision: they can become ready at any time.
-- **Undecided is not ready.** Mark a task that needs a user decision
-  `needs-decision`, and state the question with your recommendation.
+- **Block only on real conflicts.** Add an edge when a task needs another's
+  result, or when both would rewrite the same logic. Adding separate things to
+  the same file is not a conflict: git merges that, or the second agent resolves
+  it in a minute. Every needless edge costs the user parallel work.
+- **Waiting on the user is not ready.** Mark a task `needs-decision` when it
+  needs an answer, and state the question with your recommendation. Mark it
+  `needs-user` when it needs their hands, account or approval elsewhere, and
+  state exactly what to do.
 - **The launcher assigns.** Agents sharing one GitHub account cannot tell whose
   claim is whose, so each agent is given its issue number.
 
 Then prove a second checkout works. Create a temporary worktree at the current
 commit, follow the documented setup, and run the check command. Look for what
 two agents would fight over: ports, databases, caches, untracked `.env` files.
-Document the fix, or make it the first task. Remove the worktree afterwards.
+Document the fix, or make it the first task. For something there is only one of,
+such as a device or test rig, document how an agent can tell it is free and claim
+it by itself, for example with a lock file. Remove the worktree afterwards.
 
-Done when the unblocked tasks can all run at once without touching the same
-area, and the second checkout has run its checks or its failure is a task.
+Done when the unblocked tasks can all run at once without rewriting the same
+logic, and the second checkout has run its checks or its failure is a task.
 
 ## 5. Cold test
 
@@ -131,15 +142,17 @@ path, the drafts folder and this, with your questions but not the answers:
 > memories or anything else. Change nothing.
 > 1. Answer each question, citing the file that told you. Say "not documented"
 >    rather than guess.
-> 2. Pick an unblocked task. Give your plan, and everything you would have to
->    ask or guess.
+> 2. Check every task that can start now against the code. Say which claims are
+>    wrong, which "done when" items cannot be met, and what you would have to ask
+>    or guess.
 > 3. List any doc that is wrong, contradicts the code, or told you nothing you
 >    could not see in the code.
 
 Grade it against your answers. A miss means the fact is absent, unclear, or
 behind a pointer that did not fire: fix that cause. Cut what item 3 shows is
-useless. Retest failures with another fresh agent, for at most three rounds,
-then report what still fails.
+useless. Retest failures with another fresh agent, for at most three rounds.
+When you know the answer to a remaining gap, write it down; report only gaps
+that need something from the user.
 
 If you cannot start a subagent, say the cold test was not run and give the user
 the prompt to paste into a new session.
@@ -149,20 +162,47 @@ the prompt to paste into a new session.
 Commit the fixes. Then publish every draft as its own issue, following
 [references/issues.md](references/issues.md). It covers choosing the right repo,
 what must stay out of a public tracker, blocking links, and what to do when the
-repo has no tracker.
+repo has no tracker. Write them as if step 7 is done: the docs they name will be
+on the default branch.
 
 Once a TODO file's items are all issues, remove them from the file, and commit.
 
 Done when every draft is one issue with its blocking links, checked by reading
 the issues back, or is listed in the report with the reason it is not.
 
-## 7. Report
+## 7. Push and merge
 
-Tell the user, briefly:
+Finish with everything on the default branch on `origin`: the session's own
+work, including its open pull request, and the graduation. If the session worked
+in several of the user's repos, push what it left unpushed in each.
 
-- Cold test score, first round and last, and anything still failing
-- The branch new worktrees must start from, or what to merge first
+- Commit what this session left uncommitted. Leave changes that are not from
+  this session where they are, and report them.
+- Land it the way the repo does: through a pull request where the repo uses them
+  or protects the branch, otherwise directly. Bring in the latest default branch
+  first, resolve conflicts, and run the checks again on the result.
+- Wait for required checks and fix what fails. Then merge, and confirm on
+  `origin` that the default branch has the docs.
+- Delete the branches and worktrees you made for this, once merged, and your
+  notes, drafts and transcript extracts. An extract can hold every secret the
+  session ever saw.
+
+Leave it unmerged, and say why, only when merging would go beyond the session's
+own work: checks you cannot get to pass, a person's requested changes or a
+required review, someone else's commits or pull request, a merge that itself
+releases or deploys to real users, or no write access. Never bypass protection
+with `--admin` or a force-push. Still push the branch if you can.
+
+Done when a fresh clone of the default branch has the work and the docs, or the
+report names the one thing that stopped it.
+
+## 8. Report
+
+Tell the user, briefly. Lead with what needs them, and leave out what went as
+expected and how to use the result:
+
+- That it is merged, or what stopped it and the branch to start from meanwhile
+- Decisions and hands-on steps they owe, with your recommendation
 - Issues that can start now, in parallel, with links, and what each later one waits for
-- Decisions they need to make, with your recommendation
+- Cold test score, and any gap only they can close
 - What is unverified, withheld, unpublished or left uncommitted
-- That the issues point to docs on a local branch, until it is pushed and merged

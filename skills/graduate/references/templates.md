@@ -23,12 +23,14 @@ user made the choice: agents should not overturn it alone.
 ## Issue
 
 The title is the outcome: "Events can be filtered by status". Blocking and
-`needs-decision` are set on the issue itself, not in the text.
+labels are set on the issue itself, not in the text.
 
 ```markdown
 <What should be true afterwards, and why it matters.>
 
 **Question for the user:** <only when needs-decision, with your recommendation>
+
+**Needs from the user:** <only when needs-user: the exact steps>
 
 **Read first:** <repo paths of only the docs this task needs>
 
@@ -60,11 +62,12 @@ it made untrue.
 - Before <doing X>, read `docs/x.md`: <the surprise inside>.
 
 ## Working in parallel
-- One task per agent, each in its own worktree. Setup: <commands>.
-- Work is tracked in GitHub issues. Do the one you were assigned, and put
-  `Closes #<number>` in the pull request.
-- Leave issues that are blocked or labelled `needs-decision` until that clears.
-- New work you find, but were not asked to do, becomes a new issue.
-- When you learn something that would have saved you real time and the code does
-  not show it, put it in the doc for that area, in the same change.
+- Worktree setup: <commands, only if something is needed>.
+- <What two agents would collide on, and how to avoid it: ports, databases, the
+  one device, and how to claim it.>
+- Issues labelled `needs-decision` or `needs-user` wait for the user.
+- New work you find becomes an issue, not a TODO in a doc.
 ```
+
+Leave out what every agent does anyway: reading this file, doing the assigned
+issue, using a worktree, closing the issue from the pull request.
