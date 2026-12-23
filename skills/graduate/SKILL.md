@@ -82,9 +82,13 @@ decision, an issue, or a new `AGENTS.md`.
 `AGENTS.md` loads into every session, so each line must earn that. Give it the
 rules, the commands, and one pointer per doc that says **when** to read it:
 "Before touching sync, read `docs/sync.md`: retries are not idempotent." Aim
-for under 60 lines. Claude Code reads `CLAUDE.md`, so where the repo has none,
-create one containing `@AGENTS.md`. Leave an existing one in charge of its own
-content and add the pointers wherever that repo keeps them.
+for under 60 lines.
+
+Agents from every provider must get the same rules, so `AGENTS.md` holds all of
+them, and `CLAUDE.md` beside it contains exactly one line: `@AGENTS.md`. If the
+repo's rules are in `CLAUDE.md`, or split over both, move them into `AGENTS.md`
+and update what refers to the old place. A `CLAUDE.md` that is a symlink to
+`AGENTS.md` already does the job.
 
 Name files by date and slug instead of number: parallel branches would both
 claim `0007`.
