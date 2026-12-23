@@ -63,7 +63,10 @@ Open one thread per issue, all in one go. In T3 Code, call `t3_thread_launch` wi
 
 - `title`: `#<number> <short outcome>`, or `Decide: #<number> <short outcome>`
 - `workspaceStrategy`: `worktree`, with `baseRef` `origin/<default branch>` and
-  `startFromOrigin: true`, for decision threads too
+  `startFromOrigin: true`, for decision threads too. In `repositories`, name only
+  the other `trackedFolders` of the project (`t3_project_list`) that this issue
+  changes, or `[]` for none. Left out, every thread also copies all of them,
+  leftover clones included, before its agent can start
 - `projectId`: the issue repo's project, if this thread belongs to another one
 - `clientRequestId`: `liftoff:<owner>/<repo>#<number>`, so a retry cannot open
   a second thread
