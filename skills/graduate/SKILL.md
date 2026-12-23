@@ -166,4 +166,3 @@ Tell the user, briefly:
 - Decisions they need to make, with your recommendation
 - What is unverified, withheld, unpublished or left uncommitted
 - That the issues point to docs on a local branch, until it is pushed and merged
-- A prompt to start any one task: `Read AGENTS.md, then do issue #<number>.`
