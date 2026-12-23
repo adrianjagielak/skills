@@ -49,6 +49,11 @@ open the decision threads first, then the issues that unblock the most others.
 
 ## 3. Launch
 
+Every new thread runs on the same provider, model and effort as this one. The user
+may have picked them for this project on purpose, so never fall back to a default
+or choose a "better fit". In T3 Code, read them once with `t3_thread_configure`,
+without arguments.
+
 Open one thread per issue, all in one go. In T3 Code, call `t3_thread_launch` with:
 
 - `title`: `#<number> <short outcome>`, or `Decide: #<number> <short outcome>`
@@ -57,10 +62,14 @@ Open one thread per issue, all in one go. In T3 Code, call `t3_thread_launch` wi
 - `projectId`: the issue repo's project, if this thread belongs to another one
 - `clientRequestId`: `liftoff:<owner>/<repo>#<number>`, so a retry cannot open
   a second thread
+- `modelSelection`: what you just read. `options` comes back as a list, but goes in
+  as an object: `[{"id": "effort", "value": "high"}]` becomes `{"effort": "high"}`
 - `message`: one of the two below
 
-Then link the issue to its thread with `link_issue`. Leave the model and
-permissions as inherited, unless the user named others.
+Check that the `modelSelection` in each result is the same as this thread's, options
+included. If that model cannot be launched, report it instead of using another.
+Only the user can ask for a different one. Then link the issue to its thread with
+`link_issue`.
 
 Send these messages as they are. An agent that needs more than its issue and the
 repo has found a gap in the issue: fix the issue, not the message.
